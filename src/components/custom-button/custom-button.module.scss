@@ -1,0 +1,239 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.button {
+  font-family: var(--main-font);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: center;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 12px;
+  box-sizing: border-box;
+  cursor: pointer;
+  @include transition;
+  color: var(--white);
+  &:hover {
+    opacity: 0.8;
+  }
+  &.primary {
+    border: 1px solid var(--main);
+    background: var(--main);
+  }
+  &.secondary {
+    color: var(--white);
+    position: relative;
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      content: "";
+      background: #5b5578;
+      background: linear-gradient(
+        180deg,
+        rgba(91, 85, 120, 1) 0%,
+        rgba(43, 34, 90, 1) 100%
+      );
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border-radius: 8px;
+      pointer-events: none;
+
+    }
+    &::after {
+      position: absolute;
+      content: "";
+      top: 1px;
+      left: 1px;
+      width: calc(100% - 2px);
+      height: calc(100% - 2px);
+      background: #2d2b37;
+      background: linear-gradient(
+        90deg,
+        rgba(45, 43, 55, 1) 0%,
+        rgba(31, 30, 42, 1) 100%
+      );
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    &:hover {
+      opacity: 0.8;
+    }
+    span {
+      z-index: 2;
+    }
+  }
+  &.dark {
+    color: var(--white);
+    position: relative;
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      content: "";
+      background: #5f5269;
+      background: linear-gradient(
+        180deg,
+        rgba(95, 82, 105, 1) 0%,
+        rgba(49, 33, 78, 1) 100%
+      );
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border-radius: 8px;
+    }
+    &::after {
+      position: absolute;
+      content: "";
+      top: 1px;
+      left: 1px;
+      width: calc(100% - 2px);
+      height: calc(100% - 2px);
+      background: #2d2623;
+      background: linear-gradient(
+        90deg,
+        rgba(45, 38, 35, 1) 0%,
+        rgba(49, 31, 23, 1) 100%
+      );
+      border-radius: 8px;
+    }
+    &:hover {
+      opacity: 0.8;
+    }
+    span {
+      z-index: 2;
+    }
+  }
+
+  &.stroke {
+    padding: 12px 20px;
+    border-radius: 120px;
+    font-weight: 400;
+    color: var(--white2);
+    position: relative;
+    &:hover {
+      opacity: 1;
+      &::after {
+        background: #11132f60;
+      }
+    }
+    &::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: calc(100% + 2px);
+      height: calc(100% + 2px);
+      content: "";
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, #116bc1 0%, #0ea3c0 100%);
+      border-radius: 120px;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+    &::after {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      content: "";
+      transform: translate(-50%, -50%);
+      background: #02131d;
+      border-radius: 120px;
+      pointer-events: none;
+      transition: 0.3s ease;
+    }
+    span {
+      position: relative;
+      z-index: 2;
+    }
+  }
+  &.trans {
+    padding: 12px 20px;
+    border-radius: 120px;
+    font-weight: 400;
+    color: var(--white2);
+    position: relative;
+  }
+  &:disabled {
+    pointer-events: none;
+    mix-blend-mode: luminosity;
+  }
+  &.solid {
+    padding: 8px 16px;
+    border: 1px solid #404040;
+    border-radius: 8px;
+    color: var(--white);
+    &:hover {
+      opacity: 1;
+      background: #404040;
+    }
+  }
+  &.uniq {
+    background: linear-gradient(90deg, #973c00 0%, #e17100 100%);
+    color: var(--white2);
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+  &.light {
+    background: #fbfbfb;
+    color: #0e0e0e;
+    &:hover {
+      opacity: 1;
+      background: #262626;
+      color: var(--white);
+    }
+  }
+  &.brown {
+    color: var(--white);
+    position: relative;
+    &:hover {
+      opacity: 1;
+      color: var(--white);
+      &::before {
+        opacity: 1;
+      }
+    }
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      content: "";
+      background: linear-gradient(180deg, #bb4d00 0%, #461901 100%);
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border-radius: 12px;
+      opacity: 0.4;
+      transition: 0.3s ease;
+    }
+    &::after {
+      position: absolute;
+      content: "";
+      top: 1px;
+      left: 1px;
+      width: calc(100% - 2px);
+      height: calc(100% - 2px);
+      background: linear-gradient(90deg, #402515 0%, #2d180f 100%);
+      border-radius: 12px;
+    }
+    span {
+      z-index: 2;
+    }
+  }
+  svg {
+    width: 24px;
+    height: 24px;
+    margin-left: 10px;
+  }
+}
+
+// 1024px
+@include xxxlg-xxxxlg {
+}

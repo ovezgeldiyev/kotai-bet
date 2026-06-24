@@ -1,0 +1,224 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.item {
+  padding: 16px;
+  border: 1px solid #404040;
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  &__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    &-tag {
+      position: relative;
+      color: #1bf3e3;
+      font-family: "Inter";
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 16px;
+      padding: 6px 8px;
+      span {
+        position: relative;
+        z-index: 1;
+      }
+      &::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        content: "";
+        background: #415d66;
+        background: linear-gradient(
+          180deg,
+          rgba(65, 93, 102, 1) 0%,
+          rgba(33, 47, 56, 1) 100%
+        );
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        border-radius: 8px;
+      }
+      &::after {
+        position: absolute;
+        content: "";
+        top: 1px;
+        left: 1px;
+        width: calc(100% - 2px);
+        height: calc(100% - 2px);
+        background: #2d2b37;
+        background: linear-gradient(
+          90deg,
+          rgba(45, 43, 55, 1) 0%,
+          rgba(31, 30, 42, 1) 100%
+        );
+        border-radius: 8px;
+      }
+    }
+    h6 {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      color: #ebebeb;
+    }
+  }
+  &__price {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #ebebeb;
+    margin-bottom: 2px;
+  }
+  &__betters {
+    font-weight: 400;
+    font-size: 10px;
+    line-height: 12px;
+    color: #b3b3b3;
+    margin-bottom: 16px;
+  }
+  &__info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+    &-item {
+      display: flex;
+      align-items: center;
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      color: #ffffff;
+      margin-right: 16px;
+      &:last-child {
+        margin-right: 0;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        margin-right: 6px;
+      }
+    }
+  }
+  &__progress {
+    padding: 10px;
+    border: 1px solid #404040;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    &-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      p {
+        display: flex;
+        align-items: center;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        color: #ffffff;
+
+        svg {
+          width: 20px;
+          height: 20px;
+          margin-right: 6px;
+        }
+      }
+    }
+    &-inner {
+      margin-bottom: 16px;
+    }
+    &-foot {
+      font-weight: 400;
+      font-size: 10px;
+      line-height: 12px;
+      color: #b3b3b3;
+    }
+  }
+}
+.progress {
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid #b3b3b3;
+  border-radius: 12px;
+  span {
+    display: block;
+    height: 18px;
+    background: linear-gradient(
+      90deg,
+      rgba(137, 101, 0, 0.25) 0%,
+      rgba(239, 177, 0, 0.75) 100%
+    );
+    border-radius: 8px;
+  }
+}
+.part {
+  padding: 12px;
+  border: 1px solid #404040;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  &__inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    p {
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      color: #ffffff;
+    }
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  &__info {
+    display: flex;
+    align-items: center;
+
+    &-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      margin-right: 12px;
+      overflow: hidden;
+      img {
+        @include fullImage;
+      }
+    }
+    &-content {
+      h6 {
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 16px;
+        color: #ebebeb;
+        span {
+          font-weight: 400;
+          font-size: 10px;
+          line-height: 12px;
+          display: block;
+          margin-top: 2px;
+          color: #b3b3b3;
+        }
+      }
+    }
+  }
+  &__action {
+    button {
+      width: 100%;
+    }
+  }
+}
+// 1540px
+@include xxxlg-xxxxlg {
+  .item {
+    &__info {
+      flex-direction: column;
+      align-items: flex-start;
+      &-item {
+        margin: 0 0 8px 0;
+        &:last-child {
+          margin: 0;
+        }
+      }
+    }
+  }
+}

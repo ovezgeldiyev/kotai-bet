@@ -1,0 +1,50 @@
+@use "@/assets/css/components/1-main/mixin" as *;
+
+// 540px
+@include xsm-sm {
+  .menu {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    width: calc(100% - 24px);
+    max-width: 344px;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px;
+    background: #262626;
+    border: 1px solid #404040;
+    border-radius: 9999px;
+    z-index: 1000;
+    &__link {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 8px;
+      width: 64px;
+      height: 64px;
+      border: 1px solid #404040;
+      border-radius: 50%;
+      color: #b3b3b3;
+      cursor: pointer;
+      text-align: center;
+      &:global.active {
+        background: var(--main);
+        color: var(--white2);
+        border-color: var(--main);
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        margin-bottom: 2px;
+      }
+      p {
+        font-weight: 600;
+        font-size: 9px;
+        line-height: 12px;
+      }
+    }
+  }
+}

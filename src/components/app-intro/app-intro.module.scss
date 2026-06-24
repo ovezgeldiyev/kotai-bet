@@ -1,0 +1,132 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.banner {
+  background: linear-gradient(90deg, #de6814 0%, #d89861 100%);
+  background-blend-mode: color-dodge, normal;
+  -webkit-mask-image: url(./shape.png);
+  mask-image: url(./shape.png);
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+  width: 100%;
+  height: 360px;
+  position: relative;
+  &__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    img {
+      @include fullImage;
+      object-position: right;
+    }
+    &-title {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      max-width: 850px;
+      padding: 45px 60px;
+      font-family: "Kufam";
+      font-style: italic;
+      font-weight: 700;
+      font-size: 72px;
+      line-height: 100%;
+      color: #fbfbfb;
+    }
+    &-view {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 12px 28px;
+      background: #0e0e0e;
+      border-radius: 9999px;
+      font-family: "Inter";
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #fbfbfb;
+    }
+  }
+}
+.intro {
+  &__inner {
+    position: relative;
+    &-search {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 43%;
+    }
+  }
+}
+// 1250px
+@include xlg-xxlg-extra {
+  .banner {
+    height: 320px;
+    &__image {
+      &-title {
+        padding: 40px 220px 40px 20px;
+        font-size: 50px;
+        line-height: 110%;
+      }
+    }
+  }
+  .intro {
+    &__inner {
+      &-search {
+        width: 45%;
+      }
+    }
+  }
+}
+// 930px
+@include md-lg {
+  .banner {
+    height: 200px;
+    &__image {
+      &-title {
+        padding: 30px 180px 30px 20px;
+        font-size: 35px;
+      }
+      &-view {
+        top: 14px;
+        right: 14px;
+        font-size: 12px;
+        line-height: 16px;
+        padding: 8px 16px;
+      }
+    }
+  }
+}
+// 650px
+@include sm-md-extra {
+  .banner {
+    background: linear-gradient(90deg, #de6814 0%, #d89861 100%);
+    background-blend-mode: color-dodge, normal;
+    -webkit-mask-image: url(./shape-mobile.png);
+    mask-image: url(./shape-mobile.png);
+    height: 130px;
+    &__image {
+      &-title {
+        font-size: 15px;
+        line-height: 20px;
+        padding: 26px 130px 26px 13px;
+      }
+      &-view {
+        top: 8px;
+        right: 8px;
+        padding: 5px 10px;
+        font-size: 10px;
+        line-height: 12px;
+      }
+    }
+  }
+  .intro {
+    &__inner {
+      &-search {
+        width: 36px;
+      }
+    }
+  }
+}

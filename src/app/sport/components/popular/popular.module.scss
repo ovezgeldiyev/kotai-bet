@@ -1,0 +1,214 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.popular {
+  margin-bottom: 32px;
+  &:last-child {
+    margin: 0;
+  }
+  &__title {
+    margin-bottom: 6px;
+    h5 {
+      font-family: var(--kufam-font);
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 24px;
+      color: #fbfbfb;
+    }
+  }
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -6px;
+  }
+  &Item {
+    width: calc(33.3% - 12px);
+    margin: 6px;
+    padding: 12px;
+    border: 1px solid #7e2a0c;
+    border-radius: 12px;
+    &__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      p {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        color: #b3b3b3;
+      }
+    }
+    &__name {
+      display: flex;
+      align-items: center;
+      flex: 1;
+      padding: 4px 0;
+      margin-bottom: 2px;
+      span {
+        width: 14px;
+        height: 14px;
+        display: flex;
+        margin-right: 6px;
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+      h6 {
+        display: flex;
+        align-items: center;
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        color: #fbfbfb;
+        svg {
+          width: 3px;
+          height: 4px;
+          margin: 0 6px;
+        }
+      }
+    }
+    &__icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      margin-left: 10px;
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    &__col {
+      margin-bottom: 16px;
+    }
+    &__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      &:last-child {
+        margin: 0;
+      }
+      h6 {
+        display: flex;
+        align-items: center;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        color: #fbfbfb;
+        span {
+          width: 24px;
+          height: 24px;
+          display: flex;
+          margin-right: 4px;
+          img {
+            width: 100%;
+          }
+        }
+      }
+      p {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        color: #fbfbfb;
+      }
+    }
+    &__row {
+      display: flex;
+      justify-content: space-between;
+    }
+    &__card {
+      width: calc(33.3% - 5px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fbfbfb;
+      padding: 22px 8px;
+      position: relative;
+      cursor: pointer;
+      transition: 0.3s ease;
+      background: radial-gradient(
+          100% 112.5% at 100% 0%,
+          rgba(255, 196, 2, 0.15) 0%,
+          rgba(255, 196, 2, 0) 80.95%
+        ),
+        #262626;
+      border-radius: 4px;
+      &:nth-child(2) {
+        background: radial-gradient(
+            100% 112.5% at 100% 0%,
+            rgba(102, 120, 153, 0.15) 0%,
+            rgba(102, 120, 153, 0) 80.95%
+          ),
+          #262626;
+      }
+      &:nth-child(3) {
+        background: radial-gradient(
+            100% 112.5% at 100% 0%,
+            rgba(185, 47, 1, 0.15) 0%,
+            rgba(185, 47, 1, 0) 80.95%
+          ),
+          #262626;
+      }
+      &::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        content: "";
+        background: linear-gradient(90deg, #973c00 0%, #e17100 100%), #262626;
+        border-radius: 4px;
+        transition: 0.3s ease;
+        opacity: 0;
+        pointer-events: none;
+      }
+      &:hover {
+        &::before {
+          opacity: 1;
+        }
+      }
+      &.active {
+        &::before {
+          opacity: 1;
+        }
+      }
+      h6 {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        margin-bottom: 4px;
+        position: relative;
+        z-index: 2;
+      }
+      p {
+        font-weight: 500;
+        font-size: 10px;
+        line-height: 12px;
+        position: relative;
+        z-index: 2;
+      }
+    }
+  }
+}
+// 1540px
+@include xxxlg-xxxxlg {
+  .popular {
+    &Item {
+      width: calc(50% - 12px);
+    }
+  }
+}
+// 750px
+@include sm-md {
+  .popular {
+    &Item {
+      width: calc(100% - 12px);
+      &__card {
+        padding: 18px 8px;
+        width: calc(33.3% - 4px);
+      }
+    }
+  }
+}

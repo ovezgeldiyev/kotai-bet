@@ -1,0 +1,99 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.layout {
+  display: flex;
+  justify-content: space-between;
+  padding: 32px 0 50px;
+}
+.back {
+  display: none;
+}
+// 1180px
+@include xlg-xxlg {
+  .layout {
+    flex-direction: column;
+    padding: 20px 0 30px;
+  }
+}
+// 930px
+@include md-lg {
+  .back {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    position: relative;
+    padding: 5px 20px;
+    margin-bottom: 10px;
+    span {
+      cursor: pointer;
+      @include transition;
+      position: relative;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      background: rgba(229, 231, 235, 0.08);
+      border-radius: 50%;
+      &::before {
+        position: absolute;
+        top: 0;
+        left: 0;
+        content: "";
+        background: #5f5269;
+        background: linear-gradient(
+          180deg,
+          rgb(69, 58, 50) 0%,
+          rgb(80, 47, 28) 100%
+        );
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        border-radius: 50px;
+        pointer-events: none;
+      }
+      &::after {
+        position: absolute;
+        content: "";
+        top: 1px;
+        left: 1px;
+        width: calc(100% - 2px);
+        height: calc(100% - 2px);
+        background: #2d2623;
+        background: linear-gradient(
+          90deg,
+          rgba(45, 38, 35, 1) 0%,
+          rgba(49, 31, 23, 1) 100%
+        );
+        border-radius: 50px;
+        pointer-events: none;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        position: relative;
+        z-index: 1;
+      }
+    }
+    h6 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      color: #fbfbfb;
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .back {
+    padding: 0 12px;
+  }
+}

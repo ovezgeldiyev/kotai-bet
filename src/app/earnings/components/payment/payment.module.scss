@@ -1,0 +1,208 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.payment {
+  width: 324px;
+  padding-right: 24px;
+  padding-top: 12px;
+  color: #fbfbfb;
+  &__top {
+    margin-bottom: 24px;
+    h6 {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      color: #fbfbfb;
+      margin-bottom: 10px;
+    }
+  }
+  &__address {
+    display: flex;
+    position: relative;
+    margin-bottom: 10px;
+    input {
+      width: 100%;
+      font-family: var(--main-font);
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #fbfbfb;
+      padding: 8px 40px 8px 12px;
+      border: 1px solid #404040;
+      border-radius: 8px;
+      background: transparent;
+      transition: 0.3s ease;
+      &:focus {
+        border-color: var(--main);
+      }
+    }
+    button {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      color: #fbfbfb;
+      transform: translateY(-50%);
+      z-index: 2;
+      cursor: pointer;
+      transition: 0.3s ease;
+      &:hover {
+        color: var(--main);
+      }
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+  }
+  &__button {
+    margin-bottom: 10px;
+    &:last-child {
+      margin: 0;
+    }
+    button {
+      width: 100%;
+      border-radius: 8px;
+    }
+  }
+  &Chain {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    &__content {
+      flex: 1;
+    }
+    span {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      margin-right: 8px;
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    h6 {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      margin-bottom: 2px;
+    }
+    p {
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      color: #b3b3b3;
+    }
+  }
+}
+.warn {
+  margin-bottom: 24px;
+  &:last-child {
+    margin: 0;
+  }
+  &Card {
+    color: var(--white2);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 12px;
+    border: 1px solid #52525c;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    &:last-child {
+      margin: 0;
+    }
+    &__icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #27272a;
+      border-radius: 50%;
+      margin-bottom: 12px;
+      color: var(--white2);
+      svg {
+        width: 50%;
+        height: 50%;
+      }
+    }
+    h6 {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      margin-bottom: 4px;
+    }
+    p {
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      color: #d4d4d4;
+    }
+  }
+}
+.support {
+  margin-bottom: 24px;
+  &:last-child {
+    margin: 0;
+  }
+  h5 {
+    font-family: var(--kufam-font);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 24px;
+    color: #fbfbfb;
+    margin-bottom: 12px;
+  }
+  &Item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #27272a;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    transition: 0.3s ease;
+    &:last-child {
+      margin: 0;
+    }
+    &:hover {
+      border-color: var(--main);
+    }
+    span {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      margin-right: 8px;
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    p {
+      font-weight: 500;
+      font-size: 12px;
+      line-height: 16px;
+    }
+  }
+}
+// 1700px
+@include xxxxlg-xxxxxlg {
+  .payment {
+    padding-right: 20px;
+    width: 280px;
+  }
+}
+// 1180px
+@include xlg-xxlg {
+  .payment {
+    width: 100%;
+    padding: 0 20px;
+  }
+}
+// 540px
+@include xsm-sm {
+  .payment {
+    padding: 0 12px;
+  }
+}

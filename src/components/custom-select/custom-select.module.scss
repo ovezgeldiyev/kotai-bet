@@ -1,0 +1,143 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+@use "@/assets/css/components/1-main/variables.scss" as *;
+.select {
+  cursor: pointer;
+  position: relative;
+  width: 100%;
+  z-index: 2;
+  &.active {
+    z-index: 3;
+    .select {
+      &__selected {
+        svg {
+          transform: translateY(-50%) rotate(-180deg);
+        }
+      }
+    }
+  }
+  &.sm {
+    .select {
+      &__selected {
+        padding: 8px 36px 8px 12px;
+      }
+      &__options {
+        top: unset;
+        bottom: calc(100% + 5px);
+      }
+      &__option {
+        padding: 8px 12px;
+      }
+    }
+  }
+  &.dark {
+    .select {
+      &__selected {
+        background: #27272a;
+        color: #71717b;
+      }
+      &__options {
+        background: #27272a;
+
+      }
+    }
+  }
+  &__selected {
+    position: relative;
+    font-family: var(--main-font);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    color: #fff;
+    transition: 0.3s ease;
+    padding: 8px 36px 8px 12px;
+
+    background: linear-gradient(
+      90deg,
+      rgba(70, 25, 1, 0.25) 0%,
+      rgba(123, 51, 6, 0.25) 100%
+    );
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    &-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      margin-right: 6px;
+      img {
+        width: 100%;
+      }
+    }
+    span {
+      @include ellipsis(1);
+    }
+    svg {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transition: 0.3s ease;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+      color: var(--white);
+    }
+  }
+  &__options {
+    width: 100%;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    padding: 8px 36px 8px 12px;
+
+    background: #271a16;
+    border-radius: 8px;
+    border-top: unset;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  &__option {
+    padding: 8px 12px;
+    font-family: var(--main-font);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    color: #fff;
+    @include transition;
+    display: flex;
+    align-items: center;
+    &-icon {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      margin-right: 6px;
+      img {
+        width: 100%;
+      }
+    }
+    &:last-child {
+      border-bottom: unset;
+    }
+    &:hover {
+      color: var(--main);
+    }
+    span {
+      @include ellipsis(1);
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .select {
+    &__selected {
+      padding: 8px 30px 8px 12px;
+      border-radius: 6px;
+    }
+    &__option {
+      font-size: 12px;
+      line-height: 15px;
+    }
+    &__options {
+      border-radius: 8px;
+    }
+  }
+}

@@ -1,0 +1,121 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.info {
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -6px;
+  }
+  &Item {
+    width: calc(33.3% - 12px);
+    margin: 6px;
+    padding: 12px;
+    border: 1px solid #404040;
+    border-radius: 12px;
+    &__top {
+      margin-bottom: 16px;
+      p {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        color: #b3b3b3;
+      }
+    }
+    &__title {
+      display: flex;
+      align-items: center;
+      padding: 4px 0;
+      margin-bottom: 2px;
+      svg {
+        width: 3px;
+        height: 4px;
+        margin: 0 6px;
+        color: #b3b3b3;
+      }
+    }
+    &__col {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 6px;
+    }
+    &__row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      color: #fbfbfb;
+      &:last-child {
+        margin: 0;
+      }
+      span {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        margin-right: 4px;
+        img {
+          @include fullImage;
+        }
+      }
+      h6 {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        flex: 1;
+      }
+      p {
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        margin-left: 6px;
+        text-align: end;
+      }
+    }
+    &__foot {
+      display: flex;
+      button {
+        width: 100%;
+        padding: 8px;
+        background: linear-gradient(90deg, #973c00 0%, #e17100 100%), #262626 !important;
+        border-radius: 4px;
+        border: unset !important;
+      }
+    }
+  }
+  h4 {
+    font-family: var(--kufam-font);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+    color: #fbfbfb;
+    margin-bottom: 6px;
+  }
+}
+// 1340px
+@include xxlg-xxxlg {
+  .info {
+    &Item {
+      width: calc(50% - 12px);
+    }
+  }
+}
+// 840px
+@include md-lg-extra {
+}
+// 540px
+@include xsm-sm {
+  .info {
+    &__row {
+      flex-direction: column;
+      margin: 0;
+    }
+    &Item {
+      width: 100%;
+      margin: 0 0 12px 0;
+    }
+    h4 {
+      margin-bottom: 16px;
+      font-size: 18px;
+      line-height: 22px;
+    }
+  }
+}

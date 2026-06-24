@@ -1,0 +1,180 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.layout {
+  padding: 32px 0;
+  &__inner {
+    display: flex;
+    margin: 0 -16px 36px -16px;
+    flex-wrap: wrap;
+  }
+  &__action {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    button {
+      min-width: 216px;
+      margin-left: 12px;
+    }
+  }
+}
+.card {
+  width: calc(16.6% - 32px);
+  margin: 16px;
+  position: relative;
+  &__banner {
+    padding-bottom: 120%;
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+      90deg,
+      rgba(70, 25, 1, 0.25) 0%,
+      rgba(123, 51, 6, 0.25) 100%
+    );
+    border-radius: 8px;
+
+    img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      @include fullImage;
+    }
+  }
+  &__info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 12px 10px;
+
+    background: rgba(0, 0, 0, 0.2);
+    /* backdrop-blur/md */
+    backdrop-filter: blur(6px);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    &-order {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 36px;
+      height: 36px;
+      background: #0e0e0e;
+      border-radius: 50px;
+      font-family: "Kufam";
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 18px;
+      color: #fbfbfb;
+    }
+    h4 {
+      font-family: "Kufam";
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 24px;
+      color: #fbfbfb;
+      flex: 1;
+      margin-left: 6px;
+      small {
+        display: block;
+        font-family: "Inter";
+        font-weight: 400;
+        font-size: 8px;
+        line-height: 12px;
+        color: #f0fdf4;
+      }
+    }
+  }
+}
+.dropdown {
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+  right: 8px;
+  &Btn {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50px;
+    color: #fff;
+    border: 1px solid #ab571f;
+    background: #000;
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  &Item {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 16px;
+    color: #fbfbfb;
+    margin-bottom: 12px;
+    @include transition;
+    &:hover {
+      color: var(--main);
+    }
+    &:last-child {
+      margin-bottom: 0;
+    }
+    svg {
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+    }
+  }
+  & > div {
+    & > div:nth-child(2) {
+      right: 8px;
+      width: 160px;
+    }
+  }
+}
+// 1740px
+@include xxxxlg-xxxxxlg {
+  .layout {
+    &__inner {
+      margin: 0 -8px 36px -8px;
+    }
+  }
+  .card {
+    width: calc(16.6% - 16px);
+    margin: 8px;
+  }
+}
+// 1540px
+@include xxxlg-xxxxlg {
+  .card {
+    width: calc(25% - 16px);
+  }
+}
+// 1340px
+@include xlg-xxlg-extra {
+  .card {
+    width: calc(33.3% - 16px);
+  }
+}
+// 650px
+@include sm-md-extra {
+  .card {
+    width: calc(50% - 16px);
+  }
+  .layout {
+    &__action {
+      justify-content: space-between;
+      button {
+        min-width: unset;
+        width: calc(50% - 8px);
+        margin: 0;
+      }
+    }
+  }
+}
+// 440px
+@include xxsm-xsm {
+  .card {
+    width: calc(100% - 16px);
+  }
+}

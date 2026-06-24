@@ -1,0 +1,207 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.events {
+  display: flex;
+  position: relative;
+  &::before {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0.5px;
+    height: calc(100% - 20px);
+    content: "";
+    background: #71717b;
+  }
+  &__col {
+    width: 50%;
+    padding: 24px;
+    h4 {
+      font-family: var(--kufam-font);
+      font-weight: 600;
+      font-size: 20px;
+      line-height: 24px;
+      color: #fbfbfb;
+      margin-bottom: 6px;
+    }
+  }
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -6px;
+  }
+  &Item {
+    width: calc(50% - 12px);
+    color: #d4d4d4;
+    margin: 6px;
+    padding: 12px;
+    border: 1px solid #404040;
+    border-radius: 12px;
+    &__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #b3b3b3;
+      margin-bottom: 12px;
+      p {
+        font-weight: 400;
+        font-size: 10px;
+        line-height: 12px;
+      }
+    }
+    &__name {
+      display: flex;
+      align-items: center;
+      span {
+        width: 12px;
+        height: 12px;
+        display: flex;
+        margin-right: 4px;
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+      }
+      h6 {
+        display: flex;
+        align-items: center;
+        font-weight: 400;
+        font-size: 10px;
+        line-height: 12px;
+        svg {
+          width: 3px;
+          height: 4px;
+          margin: 0 4px;
+        }
+      }
+    }
+    &__row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    &__info {
+      margin-right: 20px;
+      h5 {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        margin-bottom: 4px;
+        display: flex;
+        align-items: center;
+        &:last-child {
+          margin: 0;
+        }
+        span {
+          font-weight: 400;
+          font-size: 12px;
+          line-height: 16px;
+          margin-right: 12px;
+          min-width: 10px;
+        }
+        img {
+          width: 20px;
+          height: 20px;
+          border-radius: 50%;
+          margin-right: 12px;
+        }
+      }
+    }
+    &__main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex: 1;
+      max-width: 223px;
+    }
+    &__winner {
+      p {
+        font-weight: 500;
+        font-size: 8px;
+        line-height: 12px;
+      }
+      h5 {
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+      }
+    }
+    &__status {
+      text-align: center;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 16px;
+      color: #00d5be;
+      position: relative;
+      &.pending {
+        color: #efb100;
+        &::before {
+          background: linear-gradient(180deg, #ffba00 0%, #7b3306 100%);
+        }
+      }
+      &::before {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: calc(100% + 2px);
+        height: calc(100% + 2px);
+        border-radius: 4px;
+        content: "";
+        background: linear-gradient(180deg, #75c8cc 0%, #184446 100%);
+        transform: translate(-50%, -50%);
+        opacity: 0.5;
+      }
+      span {
+        position: relative;
+        z-index: 2;
+        padding: 6px 8px;
+        background: linear-gradient(90deg, #2d2c38 0%, #201d2a 100%);
+        backdrop-filter: blur(4px);
+        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+}
+// 1700px
+@include xxxxlg-xxxxxlg {
+  .events {
+    &__col {
+      padding: 20px;
+    }
+  }
+}
+// 1540px
+@include xxxlg-xxxxlg {
+  .events {
+    &Item {
+      width: calc(100% - 12px);
+    }
+  }
+}
+
+// 840px
+@include md-lg-extra {
+  .events {
+    flex-direction: column;
+    &::before {
+      display: none;
+    }
+    &__col {
+      width: 100%;
+      border-top: 0.5px solid #71717b;
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .events {
+    &__col {
+      padding: 16px 12px;
+      h4 {
+        font-size: 18px;
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@use "@/assets/css/components/1-main/mixin" as *;
+.account {
+  position: relative;
+  &__btn {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    overflow: hidden;
+    img {
+      @include fullImage;
+    }
+  }
+}

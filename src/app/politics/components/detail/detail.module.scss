@@ -1,0 +1,426 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.detail {
+  &__info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    p {
+      display: flex;
+      align-items: center;
+      margin-right: 16px;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 20px;
+      color: #fbfbfb;
+      &:last-child {
+        margin: 0;
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        margin-right: 6px;
+        color: #b3b3b3;
+      }
+    }
+  }
+  &__desc {
+    margin-bottom: 26px;
+    p {
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 24px;
+      color: #fbfbfb;
+    }
+  }
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -6px 26px;
+  }
+  &__button {
+    display: none;
+  }
+  &Item {
+    border: 1px solid #404040;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    color: #fbfbfb;
+    width: calc(33.3% - 12px);
+    margin: 6px;
+    &__bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      opacity: 0.3;
+      img {
+        @include fullImage;
+      }
+    }
+    &__inner {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    &__avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 32px;
+      img {
+        @include fullImage;
+      }
+    }
+    &__content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin: auto 0 0 0;
+    }
+    &__name {
+      h4 {
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 28px;
+        margin-bottom: 6px;
+      }
+      p {
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 28px;
+      }
+    }
+    &__info {
+      text-align: end;
+      h3 {
+        font-weight: 600;
+        font-size: 30px;
+        line-height: 36px;
+        margin-bottom: 6px;
+      }
+      p {
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 28px;
+        color: #a1a1a1;
+        @include ellipsis(1);
+      }
+    }
+  }
+}
+.tabs {
+  display: none;
+}
+.banner {
+  width: 100%;
+  position: relative;
+  margin-bottom: 20px;
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      content: "";
+      background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.5) 75.71%
+      );
+    }
+    img {
+      @include fullImage;
+    }
+  }
+  &__inner {
+    position: relative;
+    z-index: 2;
+    padding: 24px;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+  &__tag {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 20px;
+    color: #e7e5e4;
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 16px;
+    background: #0a0a0a;
+    backdrop-filter: blur(4px);
+    border-radius: 4px;
+    margin-bottom: 50px;
+  }
+  &__content {
+    width: 100%;
+    h2 {
+      margin-bottom: 12px;
+      color: var(--white2);
+    }
+  }
+  &__info {
+    display: flex;
+    align-items: center;
+    p {
+      display: flex;
+      align-items: center;
+      margin-right: 14px;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 20px;
+      color: #fbfbfb;
+      &:last-child {
+        margin: 0;
+      }
+      span {
+        width: 22px;
+        height: 22px;
+        display: flex;
+        margin-right: 6px;
+        img {
+          width: 100%;
+        }
+      }
+      svg {
+        width: 20px;
+        height: 20px;
+        margin-right: 6px;
+      }
+    }
+  }
+}
+// 1340px
+@include xxlg-xxxlg {
+  .detail {
+    &Item {
+      &__avatar {
+        width: 70px;
+        height: 70px;
+        margin-bottom: 24px;
+      }
+      &__name {
+        h4 {
+          font-size: 16px;
+          line-height: 24px;
+        }
+        p {
+          font-size: 14px;
+          line-height: 18px;
+        }
+      }
+      &__info {
+        h3 {
+          font-size: 20px;
+          line-height: 24px;
+        }
+        p {
+          font-size: 14px;
+          line-height: 18px;
+        }
+      }
+    }
+  }
+}
+// 840px
+@include md-lg-extra {
+  .detail {
+    &__row {
+      flex-direction: column;
+      margin: 0 0 24px 0;
+    }
+    &__button {
+      display: flex;
+      margin-bottom: 24px;
+      button {
+        width: 100%;
+      }
+    }
+    &Item {
+      width: 100%;
+      margin: 0 0 12px 0;
+      &:last-child {
+        margin: 0;
+      }
+      &__bg {
+        display: none;
+      }
+      &__content {
+        flex: 1;
+        width: unset;
+        margin: 0;
+      }
+      &__avatar {
+        margin: 0 18px 0 0;
+      }
+      &__inner {
+        padding: 16px 12px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+      }
+      &__info {
+        h3 {
+          font-weight: 600;
+          font-size: 23px;
+          line-height: 32px;
+          font-family: var(--kufam-font);
+        }
+      }
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .tabs {
+    margin-bottom: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -4px 12px;
+    button {
+      font-family: var(--main-font);
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 16px;
+      text-align: center;
+      color: #fbfbfb;
+      cursor: pointer;
+      transition: 0.3s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      padding: 6px 20px;
+      background: rgba(78, 40, 2, 0.35);
+      border: 1px solid #5a3006;
+      border-radius: 8px;
+      margin: 4px;
+      &:hover {
+        border-color: var(--main);
+      }
+      &.active {
+        border-color: transparent;
+        background: linear-gradient(90deg, #973c00 0%, #e17100 100%);
+      }
+      svg {
+        width: 16px;
+        height: 16px;
+        margin-right: 4px;
+      }
+    }
+  }
+  .detail {
+    &__info {
+      margin: 0 -6px 12px;
+      flex-wrap: wrap;
+      p {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        margin: 6px 8px !important;
+        svg {
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+    &__desc {
+      margin-bottom: 24px;
+      p {
+        font-size: 12px;
+        line-height: 16px;
+      }
+    }
+    &Item {
+      &__avatar {
+        margin: 0 12px 0 0;
+        width: 50px;
+        height: 50px;
+      }
+      &__inner {
+        padding: 16px 12px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+      }
+      &__name {
+        h4 {
+          font-weight: 600;
+          font-size: 14px;
+          line-height: 20px;
+          margin-bottom: 4px;
+        }
+        p {
+          font-weight: 400;
+          font-size: 12px;
+          line-height: 16px;
+        }
+      }
+      &__info {
+        h3 {
+          margin-bottom: 4px;
+        }
+        p {
+          font-size: 12px;
+          line-height: 16px;
+        }
+      }
+    }
+  }
+  .banner {
+    margin-bottom: 16px;
+    &__inner {
+      padding: 12px;
+      height: unset;
+      min-height: 210px;
+    }
+    &__tag {
+      font-size: 12px;
+      line-height: 16px;
+      padding: 6px 12px;
+    }
+    &__info {
+      p {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        margin-right: 14px;
+        svg {
+          width: 16px;
+          height: 16px;
+        }
+        span {
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+    h2 {
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 28px;
+      margin-bottom: 6px;
+    }
+  }
+}

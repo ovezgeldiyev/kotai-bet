@@ -1,0 +1,85 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.card {
+  padding: 12px;
+  background: linear-gradient(90deg, #e17100 0%, #973c00 100%);
+  border-radius: 8px;
+  margin-bottom: 24px;
+  &__top {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  &__icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    background: #973c00;
+    border-radius: 50%;
+    color: var(--white2);
+    margin-right: 8px;
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+  &__title {
+    flex: 1;
+    h5 {
+      font-weight: 600;
+      font-size: 16px;
+      line-height: 24px;
+      margin-bottom: 2px;
+    }
+    p {
+      font-weight: 400;
+      font-size: 10px;
+      line-height: 12px;
+    }
+  }
+  &__network {
+    &-row {
+      display: flex;
+      flex-wrap: wrap;
+      margin: 0 -4px 8px;
+      span {
+        font-weight: 400;
+        font-size: 12px;
+        line-height: 16px;
+        color: #fbfbfb;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        padding: 4px 12px;
+        background: #973c00;
+        border-radius: 6px;
+        margin-right: 8px;
+        margin: 4px;
+      }
+    }
+    p {
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 16px;
+      margin-bottom: 4px;
+    }
+  }
+  &__button {
+    button {
+      width: 100%;
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .card {
+    &__network {
+      &-row {
+        span {
+          background: #262626;
+        }
+      }
+    }
+  }
+}

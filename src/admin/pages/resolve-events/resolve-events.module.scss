@@ -1,0 +1,96 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.layout {
+  padding: 32px 0;
+  &__row {
+    display: flex;
+    margin: 0 -16px;
+    flex-wrap: wrap;
+  }
+  &__item {
+    width: calc(33.3% - 32px);
+    margin: 16px;
+  }
+}
+.info {
+  margin: 0 -6px 36px -6px;
+  display: flex;
+  &__item {
+    width: calc(33.3% - 12px);
+    margin: 0 6px;
+    padding: 20px 12px 12px 12px;
+    border: 1px solid #404040;
+    border-radius: 16px;
+    &-icon {
+      width: 16px;
+      height: 16px;
+      display: flex;
+      margin-bottom: 16px;
+      &.warn {
+        color: #efb100;
+      }
+      &.attent {
+        color: #f44b5e;
+      }
+      &.done {
+        color: #2fe38d;
+      }
+      svg {
+        width: 100%;
+        height: 100%;
+      }
+    }
+    h6 {
+      font-family: "Kufam";
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 16px;
+      color: #ffffff;
+    }
+    p {
+      font-family: "Inter";
+      font-weight: 400;
+      font-size: 10px;
+      line-height: 12px;
+      color: #ebebeb;
+    }
+  }
+}
+// 1740px
+@include xxxxlg-xxxxxlg {
+  .layout {
+    &__row {
+      margin: 0 -8px;
+    }
+    &__item {
+      width: calc(33.3% - 16px);
+      margin: 8px;
+    }
+  }
+}
+// 1340px
+@include xxlg-xxxlg {
+  .layout {
+    &__item {
+      width: calc(50% - 16px);
+      margin: 8px;
+    }
+  }
+}
+// 750px
+@include sm-md {
+  .layout {
+    &__item {
+      width: calc(100% - 16px);
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .info {
+    flex-wrap: wrap;
+    &__item {
+      width: calc(100% - 12px);
+      margin: 6px;
+    }
+  }
+}
